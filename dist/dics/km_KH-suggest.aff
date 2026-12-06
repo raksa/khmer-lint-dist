@@ -1,32 +1,81 @@
 SET UTF-8
 
-TRY ្ារកសបនតមិងលទអវុចយព់ំោគេជីហញណដូភែធ៉ខើះឹួៀថផឆៈ័ឡៗៃ៍ឧ៊ឃឋឺៅឌឈ៍ឥឿឱ‌ឫឍឯ៎ឪ៏ឮឩឰឦឳឭ។ឬ០១២៣៤៥៦៧៨៩‍៕៛៚៙៖៘ឝឞ
+TRY ្ារសកតបនមិងលុវទអយចដព់ីោេគំជូណហញភធ៉ែខើះឹផថ័ួៈៀឆឡ៍៊ឋឧៃៗឺឃឌៅឈ៌ឥឱឿឯឫ‌ឍ៎ឪ៏ឩឮឰឭឦឳឬឲ‍
 
-# Identical conversion rule to make misspell got closer suggestion
-#  ូ and  ួ  are easily confused
-ICONV 2
-ICONV	ដ	ត
-ICONV	ត	ដ
-ICONV 2
-ICONV	ល	ឡ
-ICONV	ឡ	ល
-# "្"+"ត" and "្"+"ដ"
-ICONV 2
-ICONV	្ត	្ដ
-ICONV	្ដ	្ត
-ICONV 2
-ICONV	ូ	ួ
-ICONV	ួ	ូ
-ICONV 2
-ICONV	ិ	ី
-ICONV	ី	ិ
-ICONV 2
-ICONV	េ	ែ
-ICONV	ែ	េ
-ICONV 2
-ICONV	្ត្រ	្រ្ត
-ICONV	្រ្ត	្ត្រ
-
-# អញ្ចឹង have to be replaced by អ៊ីចឹង
-REP 1
+# Spellings easily confused, tried first for suggestions. They are REP
+# rules: Hunspell applies ICONV to every word before checking it, which
+# rejects dictionary words, and typo-js ignores ICONV. A pair that goes
+# both ways is listed twice.
+#   whole words: អញ្ចឹង -> អ៊ីចឹង, អោយ -> ឱ្យ or ឲ្យ, រឺ -> ឬ, រឹ -> ឫ,
+#     កំឡុង -> អំឡុង, ឡាទីន -> ឡាតាំង
+#   ម្ and ំ: ជម្រុញ -> ជំរុញ
+#   ្ត្រ and ្រ្ត (the order of two subscripts)
+#   ្ត and ្ដ, ដ and ត, ល and ឡ, ឡ and ល្ល, ន and ណ, ដ and ឌ, ថ and ឋ,
+#   ក and គ, ច and ជ, -ែរ and -ែល, -ិច and -ិក
+#   ូ and ួ, ុ and ូ, ិ and ី, ិ and ឹ, ឹ and ឺ, េ and ែ, េ and ើ,
+#   េ + ី -> ើ, េ + ា -> ោ (a vowel typed as its two halves), ៃ and ័យ
+#   ះ and ៈ, ៍ and ៌, ៉ and ៊, ឥ and ឦ, ឧ and ឩ, ឫ and ឬ
+REP 63
 REP	អញ្ចឹង	អ៊ីចឹង
+REP	អោយ	ឱ្យ
+REP	អោយ	ឲ្យ
+REP	រឺ	ឬ
+REP	រឹ	ឫ
+REP	កំឡុង	អំឡុង
+REP	ឡាទីន	ឡាតាំង
+REP	ម្	ំ
+REP	ំ	ម្
+REP	្ត្រ	្រ្ត
+REP	្រ្ត	្ត្រ
+REP	្ត	្ដ
+REP	្ដ	្ត
+REP	ដ	ត
+REP	ត	ដ
+REP	ល	ឡ
+REP	ឡ	ល
+REP	ឡ	ល្ល
+REP	ល្ល	ឡ
+REP	ន	ណ
+REP	ណ	ន
+REP	ដ	ឌ
+REP	ឌ	ដ
+REP	ថ	ឋ
+REP	ឋ	ថ
+REP	ក	គ
+REP	គ	ក
+REP	ច	ជ
+REP	ជ	ច
+REP	ែរ	ែល
+REP	ែល	ែរ
+REP	ិច	ិក
+REP	ិក	ិច
+REP	ូ	ួ
+REP	ួ	ូ
+REP	ុ	ូ
+REP	ូ	ុ
+REP	ិ	ី
+REP	ី	ិ
+REP	ិ	ឹ
+REP	ឹ	ិ
+REP	ឹ	ឺ
+REP	ឺ	ឹ
+REP	េ	ែ
+REP	ែ	េ
+REP	េ	ើ
+REP	ើ	េ
+REP	េី	ើ
+REP	េា	ោ
+REP	ៃ	័យ
+REP	័យ	ៃ
+REP	ះ	ៈ
+REP	ៈ	ះ
+REP	៍	៌
+REP	៌	៍
+REP	៉	៊
+REP	៊	៉
+REP	ឥ	ឦ
+REP	ឦ	ឥ
+REP	ឧ	ឩ
+REP	ឩ	ឧ
+REP	ឫ	ឬ
+REP	ឬ	ឫ

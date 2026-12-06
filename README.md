@@ -5,7 +5,8 @@ the Khmer (`km_KH`) Hunspell dictionaries.
 
 - **Spellcheck that understands unspaced Khmer.** A run of dictionary words
   written without breaks is correct, and a misspelled run names the part the
-  dictionary doesn't know.
+  dictionary doesn't know. A hyphenated word (`ហា-លេ-លូ-យ៉ា`, or one broken
+  at the end of a line) is read as its pieces and as one word.
 - **Segmentation.** Splits an unspaced run at its dictionary words, joined by
   zero-width spaces.
 - **A linter with fixes**:
